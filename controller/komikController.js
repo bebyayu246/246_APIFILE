@@ -68,5 +68,31 @@ async function create(req, res) {
 
             await komik.setGenre(genres);
         }
+    const result = await Komik.findByPk(komik.id, {
+            include: [
+                {
+                    model: Penulis,
+                    as: "penulis"
+                },
+                {
+                    model: Genre,
+                    as: "genre",
+                    through: {
+                        attributes: []
+                    }
+                }
+            ]
+        });
 
+        return res.status(201).json({
+            message: "Komik berhasil ditambahkan.",
+            data: result
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+}
 
