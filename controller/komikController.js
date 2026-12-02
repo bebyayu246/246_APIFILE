@@ -4,3 +4,22 @@ const Komik = db.Komik;
 const Penulis = db.Penulis;
 const Genre = db.Genre;
 
+async function getAll(req, res) {
+    try {
+        const komik = await Komik.findAll({
+            include: [
+                {
+                    model: Penulis,
+                    as: "penulis",
+                    attributes: ["id", "nama", "email"]
+                },
+                {
+                    model: Genre,
+                    as: "genre",
+                    through: {
+                        attributes: []
+                    }
+                }
+            ]
+        });
+
